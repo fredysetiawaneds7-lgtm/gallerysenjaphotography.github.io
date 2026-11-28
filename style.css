@@ -1,0 +1,1253 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: #fff;
+    line-height: 1.6;
+}
+
+:root {
+    --gold: #d5ad69;
+    --dark: #101010;
+    --gray: #1c1c1c;
+}
+
+/* NAVBAR */
+header {
+    background: #101010;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.logo span,
+footer span {
+    color: var(--gold);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar ul a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.navbar ul a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    background: var(--gold);
+    color: #111;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(90deg, #101010 20%, rgba(16,16,16,.75)),
+    url("LOGO.jpg")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle,
+.section-title p {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 75px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-content > p:not(.subtitle) {
+    color: #ccc;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-outline {
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #111;
+}
+
+.btn-outline {
+    border: 1px solid var(--gold);
+    color: white;
+}
+
+/* SECTION */
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 25px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.section-title span {
+    color: #999;
+    font-size: 14px;
+}
+
+
+/* PORTFOLIO KOLEKSI */
+.portfolio-section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery-category {
+    margin-bottom: 65px;
+}
+
+.category-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 12px;
+}
+
+.category-heading h3 {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+.category-heading span {
+    font-size: 13px;
+    color: #999;
+}
+
+/* GRID KOLASE */
+.collage {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 210px 210px;
+    gap: 12px;
+}
+
+.collage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 7px;
+    transition: .4s;
+}
+
+.collage img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+}
+
+/* FOTO UTAMA */
+.collage img:first-child {
+    grid-row: span 2;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 768px) {
+    .collage {
+        grid-template-rows: 170px 170px;
+        gap: 8px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 500px) {
+    .gallery-category {
+        margin-bottom: 45px;
+    }
+
+    .category-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .category-heading h3 {
+        font-size: 21px;
+    }
+
+    .collage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 130px 130px;
+        gap: 7px;
+    }
+
+    .collage img:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .collage img {
+        border-radius: 5px;
+    }
+}
+
+
+/* PRICING SECTION */
+.pricing-section {
+    max-width: 1200px;
+    padding: 90px 25px;
+}
+
+.pricing-category {
+    margin-bottom: 65px;
+}
+
+.pricing-category > h3 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #383838;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.pricing-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #242424, #151515);
+    border: 1px solid #383838;
+    border-radius: 15px;
+    padding: 35px;
+    transition: .3s;
+}
+
+.pricing-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 35px rgba(213, 173, 105, .12);
+}
+
+.pricing-card.hemat {
+    border: 1px solid var(--gold);
+    background: linear-gradient(145deg, #30271b, #171717);
+}
+
+.discount-label {
+    display: inline-block;
+    background: var(--gold);
+    color: #111;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+.pricing-card h4 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.package-desc {
+    color: #aaa;
+    font-size: 14px;
+    min-height: 45px;
+}
+
+.price {
+    margin: 25px 0;
+    padding: 20px 0;
+    border-top: 1px solid #393939;
+    border-bottom: 1px solid #393939;
+}
+
+.price del {
+    color: #999;
+    font-size: 16px;
+}
+
+.price h2 {
+    color: var(--gold);
+    font-size: 35px;
+    margin: 5px 0;
+}
+
+.price span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.pricing-card li {
+    color: #ddd;
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.pricing-card li::first-letter {
+    color: var(--gold);
+}
+
+.package-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 7px;
+    background: var(--gold);
+    color: #111;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.package-btn:hover {
+    background: #f0cc91;
+    transform: scale(1.02);
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .pricing-card {
+        padding: 22px 16px;
+    }
+
+    .pricing-card h4 {
+        font-size: 19px;
+    }
+
+    .price h2 {
+        font-size: 27px;
+    }
+}
+
+/* HP */
+@media (max-width: 550px) {
+    .pricing-section {
+        padding: 65px 18px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-category {
+        margin-bottom: 45px;
+    }
+
+    .pricing-category > h3 {
+        font-size: 20px;
+    }
+
+    .pricing-card {
+        padding: 28px 22px;
+    }
+
+    .price h2 {
+        font-size: 32px;
+    }
+}
+
+/* =================================
+   GALLERY SENJA - PRICE LIST
+================================= */
+
+.price-section {
+    background: #101010;
+    color: #fff;
+    padding: 80px 5%;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.price-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 65px;
+}
+
+.price-subtitle {
+    color: #c9a66b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.price-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.price-heading p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.gold-line {
+    width: 75px;
+    height: 2px;
+    background: #c9a66b;
+    margin: 25px auto;
+}
+
+/* CATEGORY */
+
+.price-category {
+    max-width: 1250px;
+    margin: 0 auto 75px;
+}
+
+.price-category h3 {
+    color: #d7b77e;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.category-desc {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+/* GRID */
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* CARD */
+
+.price-card {
+    position: relative;
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 35px 25px 28px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.price-card:hover {
+    transform: translateY(-7px);
+    border-color: #c9a66b;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+}
+
+.price-card.featured {
+    border: 1px solid #c9a66b;
+    background: linear-gradient(160deg, #282219, #191919 55%);
+}
+
+.price-card h4 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 15px 0 5px;
+}
+
+.package-type {
+    color: #c9a66b;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+/* DISCOUNT STICKER */
+
+.discount {
+    position: absolute;
+    top: 18px;
+    right: -32px;
+    background: #b52e2e;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 8px 38px;
+    transform: rotate(35deg);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.popular {
+    display: inline-block;
+    color: #17120a;
+    background: #c9a66b;
+    padding: 6px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    margin-top: 3px;
+}
+
+/* PRICE */
+
+.old-price {
+    color: #888;
+    font-size: 14px;
+    text-decoration: line-through;
+    margin-bottom: 5px;
+}
+
+.new-price {
+    color: #e2c18a;
+    font-size: clamp(23px, 2.5vw, 29px);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* FACILITIES */
+
+.price-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+}
+
+.price-card ul li {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 9px 0;
+    border-bottom: 1px solid #303030;
+}
+
+.price-card ul li::before {
+    content: "✓";
+    color: #c9a66b;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* BUTTON */
+
+.price-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #17120a;
+    background: linear-gradient(120deg, #d9bc85, #b18a4f);
+    padding: 13px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.price-button:hover {
+    background: #fff;
+    color: #111;
+}
+
+/* BOTTOM NOTE */
+
+.price-note {
+    text-align: center;
+    max-width: 700px;
+    margin: 40px auto 0;
+    padding: 35px 20px;
+    border-top: 1px solid #444;
+}
+
+.price-note h3 {
+    font-family: Georgia, serif;
+    color: #d7b77e;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.price-note p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .price-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .price-section {
+        padding: 55px 15px;
+    }
+
+    .price-heading {
+        margin-bottom: 45px;
+    }
+
+    .price-category {
+        margin-bottom: 55px;
+    }
+
+    .price-category h3 {
+        font-size: 21px;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .price-card {
+        padding: 35px 22px 25px;
+    }
+
+    .price-card h4 {
+        font-size: 22px;
+    }
+
+    .new-price {
+        font-size: 27px;
+    }
+}
+
+
+/* BOOKING */
+.booking-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.booking-card {
+    background: var(--gray);
+    padding: 25px;
+    border-radius: 7px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.booking-card h2 {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.booking-card p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.booking-contact {
+    margin-top: 60px;
+    text-align: center;
+    background: #1c1c1c;
+    padding: 50px 20px;
+    border-radius: 8px;
+}
+
+.booking-contact h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.booking-contact p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.booking-contact a {
+    display: inline-block;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: #080808;
+    padding: 40px 20px;
+}
+
+footer p {
+    color: #888;
+    font-size: 13px;
+}
+
+.copyright {
+    margin-top: 20px;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+    .portfolio-grid,
+    .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured {
+        transform: none;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 60px 25px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+
+    .portfolio-grid,
+    .price-grid,
+    .booking-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-card img {
+        height: 240px;
+    }
+
+    .price-card {
+        padding: 30px 20px;
+    }
+
+    .booking-contact h2 {
+        font-size: 24px;
+    }
+}
+
+/* PROFIL SAYA */
+.profile-section {
+    position: relative;
+    padding: 100px 25px;
+    background:
+        linear-gradient(
+            rgba(10, 10, 10, 0.88),
+            rgba(10, 10, 10, 0.92)
+        ),
+        url("foto-background.jpg") center/cover no-repeat;
+}
+
+.profile-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+}
+
+.profile-content h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.profile-content h2 span {
+    color: var(--gold);
+}
+
+.profile-content > p:not(.subtitle) {
+    color: #ccc;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.profile-info h4 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    color: #ccc;
+    font-size: 13px;
+}
+
+/* RESPONSIVE PROFIL */
+@media (max-width: 700px) {
+    .profile-section {
+        padding: 65px 20px;
+    }
+
+    .profile-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .profile-photo img {
+        height: 350px;
+    }
+
+    .profile-content h2 {
+        font-size: 30px;
+    }
+
+    .profile-info {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+/* PENUTUP TERIMA KASIH */
+.thankyou-section {
+    position: relative;
+    padding: 100px 25px;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(10, 10, 10, .94),
+            rgba(10, 10, 10, .97)
+        ),
+        url("foto-background.jpg") center/cover no-repeat;
+    border-top: 1px solid #3a3021;
+}
+
+.thankyou-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.thankyou-subtitle {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.thankyou-content h2 {
+    font-size: clamp(40px, 7vw, 65px);
+    margin-bottom: 25px;
+}
+
+.thankyou-content h2 span {
+    color: var(--gold);
+}
+
+.thankyou-content > p:not(.thankyou-subtitle) {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.thankyou-content h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin: 30px 0;
+    font-style: italic;
+}
+
+.thankyou-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.thankyou-btn:hover {
+    background: #f0cc91;
+    transform: translateY(-3px);
+}
+
+.thankyou-line {
+    width: 100px;
+    height: 2px;
+    background: var(--gold);
+    margin: 50px auto 25px;
+}
+
+.thankyou-brand {
+    color: var(--gold) !important;
+    letter-spacing: 4px;
+    font-size: 12px !important;
+    font-weight: bold;
+}
+
+.thankyou-copy {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+    .thankyou-section {
+        padding: 75px 22px;
+    }
+
+    .thankyou-content h2 {
+        font-size: 42px;
+    }
+
+    .thankyou-content h3 {
+        font-size: 18px;
+    }
+
+    .thankyou-subtitle {
+        letter-spacing: 3px;
+    }
+}
+
+/* SOCIAL MEDIA SECTION */
+
+.social-section {
+    background: #101010;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.social-subtitle {
+    color: #c9a66b;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.social-section h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.social-section > p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.social-line {
+    width: 65px;
+    height: 2px;
+    background: #c9a66b;
+    margin: 25px auto 45px;
+}
+
+.social-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.social-card {
+    text-decoration: none;
+    color: white;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px 12px;
+    transition: .3s ease;
+}
+
+.social-card:hover {
+    transform: translateY(-8px);
+    border-color: #c9a66b;
+    background: #252016;
+}
+
+.social-icon {
+    font-size: 35px;
+    color: #d5b77e;
+    margin-bottom: 15px;
+}
+
+.social-card h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.social-card span {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.social-card small {
+    color: #d5b77e;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.social-footer {
+    margin-top: 65px;
+    border-top: 1px solid #333;
+    padding-top: 30px;
+}
+
+.social-footer p {
+    color: #d5b77e;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.social-footer span {
+    color: #888;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .social-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .social-section h2 {
+        font-size: 29px;
+    }
+
+    .social-card {
+        padding: 25px 8px;
+    }
+}
+
+@media (max-width: 400px) {
+    .social-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================
+   DESKTOP MODE DI SEMUA PERANGKAT
+================================== */
+
+/* Paksa lebar layout desktop */
+html {
+    min-width: 1100px;
+}
+
+body {
+    min-width: 1100px;
+    overflow-x: auto;
+}
+
+/* Container tetap seperti desktop */
+.container {
+    width: 1180px;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Navbar tetap horizontal */
+.navbar {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    min-height: 82px;
+}
+
+.logo {
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 30px;
+    font-size: 12px;
+}
+
+.nav-button {
+    display: inline-block;
+}
+
+/* Hero tetap proporsional desktop */
+.hero {
+    min-height: 650px;
+    height: 80vh;
+}
+
+/* Portfolio tetap 3 kolom */
+.portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.portfolio-item {
+    height: 420px;
+}
+
+/* About tetap 2 kolom */
+.about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+}
+
+.about-image {
+    height: 500px;
+}
+
+/* Services tetap 3 kolom */
+.services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Abaikan seluruh perubahan layout versi HP */
+@media (max-width: 1100px) {
+    .container {
+        width: 1180px;
+    }
+
+    .navbar {
+        flex-wrap: nowrap;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
